@@ -376,7 +376,7 @@
       if (donde.pie) {
         snip = B.recorteConMarca(c.pie, toks, qNorm, 160);
       } else if (donde.trans) {
-        snip = '<span class="origen-audio">En el audio:</span> ' + B.recorteConMarca(trans, toks, qNorm, 160);
+        snip = '<span class="origen-audio">🔊 Dicho en el audio</span> ' + B.recorteConMarca(trans, toks, qNorm, 160);
       } else if (c.pie) {
         const corto = c.pie.length > 240 ? c.pie.slice(0, 240) + "…" : c.pie;
         snip = B.escapar(corto);
