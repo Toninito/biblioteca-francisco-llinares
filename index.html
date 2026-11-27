@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Biblioteca Francisco Llinares</title>
+  <meta name="description" content="Índice de los coloquios de Francisco Llinares, creado por su amigo Antonio, de Recetas Cantadas.">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <header>
+    <h1>Biblioteca Francisco Llinares</h1>
+  </header>
+  <main>
+    <p class="intro">Creado por Antonio, de Recetas Cantadas, en su memoria y para preservar el conocimiento para las futuras generaciones.</p>
+    <label class="sr-only" for="q">Buscar en el índice</label>
+    <input id="q" class="search" type="search" autocomplete="off" spellcheck="true"
+           placeholder="¿Qué buscas? Por ejemplo: ayuno, riñón, hipoteca…">
+
+    <div class="filtros">
+      <h2>Tipo / sección</h2>
+      <div id="tipos" class="tipos"></div>
+      <div id="secciones" class="secciones" hidden></div>
+      <h2 id="tit-temas">Temas</h2>
+      <div id="temas" class="temas"></div>
+      <div id="tags" class="tags"></div>
+      <h2>Fecha</h2>
+      <div id="anios" class="anios"></div>
+      <div id="meses" class="meses" hidden></div>
+      <div class="acciones-filtro">
+        <button type="button" id="clear" class="btn-texto" hidden>Quitar filtros</button>
+      </div>
+    </div>
+
+    <div id="meta" class="meta"></div>
+    <p id="estado" class="estado">Cargando el índice…</p>
+    <div id="results"></div>
+    <button type="button" id="more" hidden>Mostrar más</button>
+  </main>
+  <footer>
+    <p>Recopilado por Antonio Pizarro, de Recetas Cantadas, amigo y colaborador de Francisco Llinares, y que también forma parte de su legado como padre fundador.</p>
+    <p>El audio y el vídeo no están en esta web: cada entrada se abre en el grupo de Telegram Archivo Llinares (hace falta ser miembro). Cuando hay enlace, también puedes ir al coloquio completo en Rumble.</p>
+    <p>Búsqueda por palabras y por el sentido de lo que escribes. Los nombres se muestran tal como aparecen en el archivo.</p>
+  </footer>
+  <!--
+    GoatCounter: cuando publiques la web, descomenta el script y sustituye XXXXX
+    por el código de tu sitio en GoatCounter (https://www.goatcounter.com/).
+    No crea la cuenta sola; hay que hacerlo a mano.
+    <script data-goatcounter="https://XXXXX.goatcounter.com/count"
+            async src="https://gc.zgo.at/count.js"></script>
+  -->
+  <script src="js/buscar.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

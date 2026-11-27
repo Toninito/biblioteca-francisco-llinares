@@ -1,0 +1,122 @@
+{
+  "generado": "2026-11-27 22:00 CET",
+  "exportacion": "result_20261126.json",
+  "grupo": "Archivo Llinares",
+  "chat_id": "3949300360",
+  "n_clips": 9179,
+  "modelo": "paraphrase-multilingual-MiniLM-L12-v2",
+  "dim": 384,
+  "k_vecinos": 8,
+  "temas": [
+    {
+      "id": 274,
+      "nombre": "Dinero y ahorro",
+      "emoji": "🪙",
+      "corto": "Oro y ahorro"
+    },
+    {
+      "id": 275,
+      "nombre": "Vivienda e hipotecas",
+      "emoji": "🏠",
+      "corto": "Vivienda"
+    },
+    {
+      "id": 276,
+      "nombre": "Autosuficiencia",
+      "emoji": "🛡️",
+      "corto": "Autosuficiencia"
+    },
+    {
+      "id": 277,
+      "nombre": "Remedios naturales",
+      "emoji": "💊",
+      "corto": "Remedios"
+    },
+    {
+      "id": 278,
+      "nombre": "Enfermedades",
+      "emoji": "🩺",
+      "corto": "Enfermedades"
+    },
+    {
+      "id": 279,
+      "nombre": "Ayuno, ejercicio y cuerpo",
+      "emoji": "🧘",
+      "corto": "Ayuno y cuerpo"
+    },
+    {
+      "id": 280,
+      "nombre": "Emociones y espiritualidad",
+      "emoji": "🧠",
+      "corto": "Emociones"
+    },
+    {
+      "id": 281,
+      "nombre": "Niños y bebés",
+      "emoji": "👶",
+      "corto": "Niños"
+    },
+    {
+      "id": 282,
+      "nombre": "Alimentación",
+      "emoji": "🥗",
+      "corto": "Alimentación"
+    },
+    {
+      "id": 283,
+      "nombre": "Recetas",
+      "emoji": "🍳",
+      "corto": "Recetas"
+    },
+    {
+      "id": 284,
+      "nombre": "Política y sociedad",
+      "emoji": "🌍",
+      "corto": "Política"
+    }
+  ],
+  "tipos": [
+    {
+      "id": "trozo",
+      "nombre": "Trozos"
+    },
+    {
+      "id": "coloquio",
+      "nombre": "Coloquios completos"
+    },
+    {
+      "id": "dialogo",
+      "nombre": "Diálogos iconoclastas"
+    },
+    {
+      "id": "video",
+      "nombre": "Vídeos"
+    },
+    {
+      "id": "libro",
+      "nombre": "Libros"
+    },
+    {
+      "id": "blog",
+      "nombre": "Blog"
+    },
+    {
+      "id": "entrevista",
+      "nombre": "Entrevistas y monográficos"
+    }
+  ],
+  "secciones_video": [
+    {
+      "id": "T.1",
+      "nombre": "T.1"
+    },
+    {
+      "id": "Vídeos recetas",
+      "nombre": "Vídeos recetas"
+    },
+    {
+      "id": "Vídeos Iconoclastas",
+      "nombre": "Vídeos Iconoclastas"
+    }
+  ]
+}
