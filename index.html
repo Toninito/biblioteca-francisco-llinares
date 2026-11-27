@@ -5,11 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Biblioteca Francisco Llinares</title>
   <meta name="description" content="Índice de los coloquios de Francisco Llinares, creado por su amigo Antonio, de Recetas Cantadas.">
+  <meta name="theme-color" content="#2f5d50">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Biblioteca Llinares">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="iconos/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="iconos/icon-192.png">
   <link rel="stylesheet" href="css/estilo.css">
 </head>
 <body>
   <header>
-    <h1>Biblioteca Francisco Llinares</h1>
+    <div class="cabecera">
+      <h1>Biblioteca Francisco Llinares</h1>
+      <div class="cabecera-acciones">
+        <button type="button" id="btn-instalar" class="btn-instalar" hidden>Instalar</button>
+      </div>
+    </div>
+    <p id="ayuda-instalar" class="ayuda-instalar" hidden></p>
   </header>
   <main>
     <p class="intro">Creado por Antonio, de Recetas Cantadas, en su memoria y para preservar el conocimiento para las futuras generaciones.</p>
@@ -37,11 +49,6 @@
     <div id="results"></div>
     <button type="button" id="more" hidden>Mostrar más</button>
   </main>
-  <footer>
-    <p>Recopilado por Antonio Pizarro, de Recetas Cantadas, amigo y colaborador de Francisco Llinares, y que también forma parte de su legado como padre fundador.</p>
-    <p>El audio y el vídeo no están en esta web: cada entrada se abre en el grupo de Telegram Archivo Llinares (hace falta ser miembro). Cuando hay enlace, también puedes ir al coloquio completo en Rumble.</p>
-    <p>Búsqueda por palabras y por el sentido de lo que escribes. Los nombres se muestran tal como aparecen en el archivo.</p>
-  </footer>
   <!--
     GoatCounter: cuando publiques la web, descomenta el script y sustituye XXXXX
     por el código de tu sitio en GoatCounter (https://www.goatcounter.com/).
@@ -51,5 +58,6 @@
   -->
   <script src="js/buscar.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/instalar.js"></script>
 </body>
 </html>

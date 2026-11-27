@@ -22,3 +22,7 @@ La actualización no se hace aquí dentro. En la carpeta padre (`indice_web/`) e
 ```
 
 Luego vuelve a subir los archivos nuevos de `datos/` (y, si han cambiado, el HTML/JS/CSS).
+
+## Instalar
+
+En la cabecera hay un botón **Instalar**. En Chrome, Edge o Android instala la web como aplicación; en iPhone o iPad: Compartir → Añadir a pantalla de inicio.
