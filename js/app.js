@@ -372,12 +372,14 @@
 
     let snip = "";
     if (hayQ) {
-      if (c.pie && B.normalizar(c.pie).includes(qNorm) || (c.pie && toks.some((t) => B.normalizar(c.pie).includes(t)))) {
+      const donde = B.dondeCoincide(c, trans, estado.q);
+      if (donde.pie) {
         snip = B.recorteConMarca(c.pie, toks, qNorm, 160);
-      } else if (trans) {
-        snip = B.recorteConMarca(trans, toks, qNorm, 160);
+      } else if (donde.trans) {
+        snip = '<span class="origen-audio">En el audio:</span> ' + B.recorteConMarca(trans, toks, qNorm, 160);
       } else if (c.pie) {
-        snip = B.recorteConMarca(c.pie, toks, qNorm, 160);
+        const corto = c.pie.length > 240 ? c.pie.slice(0, 240) + "…" : c.pie;
+        snip = B.escapar(corto);
       }
     } else if (c.pie) {
       const corto = c.pie.length > 240 ? c.pie.slice(0, 240) + "…" : c.pie;
