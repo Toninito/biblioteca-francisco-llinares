@@ -388,6 +388,7 @@ function buscar(clips, indice, opts) {
     if (tipo && (c.filtro || c.tipo) !== tipo) continue;
     if (seccion && c.seccion !== seccion) continue;
     if (tema && c.tema !== tema) continue;
+    if (opts.hilo && c.hilo !== opts.hilo) continue;
     if (tag && !(c.tags || []).includes(tag)) continue;
     if (anio && String(c.anio || (c.fecha || "").slice(0, 4)) !== String(anio)) continue;
     if (mes) {

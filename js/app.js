@@ -1,5 +1,5 @@
 (function () {
-  const estado = { tipo: "trozo", seccion: null, tema: null, tag: null, q: "", anio: null, mes: null, shown: 20, abiertos: {} };
+  const estado = { hilo: null, tipo: null, seccion: null, tema: null, tag: null, q: "", anio: null, mes: null, shown: 20, abiertos: {} };
   let clips = [];
   let meta = {};
   let vecinos = [];
@@ -7,10 +7,7 @@
 
   const $ = (id) => document.getElementById(id);
   const elQ = $("q");
-  const elTipos = $("tipos");
-  const elSecciones = $("secciones");
-  const elTitTemas = $("tit-temas");
-  const elTemas = $("temas");
+  const elHilos = $("hilos");
   const elTags = $("tags");
   const elAnios = $("anios");
   const elMeses = $("meses");
@@ -105,64 +102,35 @@
     }
   }
 
+  function botonesHilos() {
+    if (meta.botones && meta.botones.length) return meta.botones;
+    return [];
+  }
+
+  function nombreHilo(h) {
+    const b = botonesHilos().find((x) => x.id === h);
+    return b ? b.nombre : "";
+  }
+
   function pintarFiltros() {
-    const tipos = (meta.tipos || []).filter((t) =>
-      clips.some((c) => (c.filtro || c.tipo) === t.id)
-    );
-    if (elTipos) {
-      elTipos.innerHTML = "";
-      tipos.forEach((t) => {
+    if (elHilos) {
+      elHilos.innerHTML = "";
+      const lista = [{ id: null, nombre: meta.boton_todo || "Todo" }].concat(botonesHilos());
+      lista.forEach((h) => {
         const b = document.createElement("button");
         b.type = "button";
-        b.className = "tipo-btn";
-        b.textContent = t.nombre;
-        b.dataset.tipo = t.id;
+        b.className = "hilo-btn";
+        b.textContent = h.nombre;
+        b.dataset.hilo = h.id === null ? "" : String(h.id);
         b.addEventListener("click", () => {
-          estado.tipo = estado.tipo === t.id ? "trozo" : t.id;
-          estado.seccion = null;
-          if (estado.tipo !== "trozo") estado.tema = null;
+          estado.hilo = h.id === null || estado.hilo === h.id ? null : h.id;
           estado.tag = null;
           estado.shown = 20;
           render();
         });
-        elTipos.appendChild(b);
+        elHilos.appendChild(b);
       });
     }
-
-    if (elSecciones) {
-      elSecciones.innerHTML = "";
-      (meta.secciones_video || []).forEach((s) => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "sec-btn";
-        b.textContent = s.nombre;
-        b.dataset.seccion = s.id;
-        b.addEventListener("click", () => {
-          estado.seccion = estado.seccion === s.id ? null : s.id;
-          estado.shown = 20;
-          render();
-        });
-        elSecciones.appendChild(b);
-      });
-    }
-
-    const temas = (meta.temas || []).map((t) => t);
-    elTemas.innerHTML = "";
-    temas.forEach((t) => {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "tema-btn";
-      b.textContent = t.emoji + " " + (t.corto || t.nombre);
-      b.title = t.nombre;
-      b.dataset.nombre = t.nombre;
-      b.addEventListener("click", () => {
-        estado.tema = estado.tema === t.nombre ? null : t.nombre;
-        estado.tag = null;
-        estado.shown = 20;
-        render();
-      });
-      elTemas.appendChild(b);
-    });
 
     const anios = new Set();
     clips.forEach((c) => {
@@ -204,10 +172,10 @@
 
   function pintarTags() {
     elTags.innerHTML = "";
-    if (!estado.tema) return;
+    if (!estado.hilo) return;
     const cuenta = new Map();
     clips.forEach((c) => {
-      if (c.tema !== estado.tema) return;
+      if (c.hilo !== estado.hilo) return;
       (c.tags || []).forEach((h) => cuenta.set(h, (cuenta.get(h) || 0) + 1));
     });
     const top = [...cuenta.entries()].sort((a, b) => b[1] - a[1]).slice(0, 24);
@@ -248,7 +216,8 @@
     }
   });
   elClear.addEventListener("click", () => {
-    estado.tipo = "trozo";
+    estado.hilo = null;
+    estado.tipo = null;
     estado.seccion = null;
     estado.tema = null;
     estado.tag = null;
@@ -270,6 +239,7 @@
     if (estado.tipo && estado.tipo !== "trozo") p.set("tipo", estado.tipo);
     if (estado.seccion) p.set("seccion", estado.seccion);
     if (estado.tema) p.set("tema", estado.tema);
+    if (estado.hilo) p.set("hilo", String(estado.hilo));
     if (estado.tag) p.set("tag", estado.tag);
     if (estado.anio) p.set("anio", String(estado.anio));
     if (estado.mes) p.set("mes", String(estado.mes));
@@ -284,7 +254,8 @@
       estado.q = p.get("q");
       elQ.value = estado.q;
     }
-    estado.tipo = p.get("tipo") || "trozo";
+    estado.tipo = p.get("tipo") || null;
+    if (p.get("hilo")) estado.hilo = Number(p.get("hilo"));
     if (p.get("seccion")) estado.seccion = p.get("seccion");
     if (p.get("tema")) estado.tema = p.get("tema");
     if (p.get("tag")) estado.tag = p.get("tag");
@@ -293,28 +264,16 @@
   }
 
   function hayFiltro() {
-    return !!((estado.tipo && estado.tipo !== "trozo") || estado.seccion || estado.tema || estado.tag || estado.q || estado.anio || estado.mes);
+    return !!(estado.hilo || estado.tipo || estado.seccion || estado.tema || estado.tag || estado.q || estado.anio || estado.mes);
   }
 
   function render() {
-    if (elTipos) {
-      [...elTipos.children].forEach((b) => {
-        b.classList.toggle("active", b.dataset.tipo === estado.tipo);
+    if (elHilos) {
+      [...elHilos.children].forEach((b) => {
+        const h = b.dataset.hilo ? Number(b.dataset.hilo) : null;
+        b.classList.toggle("active", h === (estado.hilo || null));
       });
     }
-    const verSec = estado.tipo === "video";
-    if (elSecciones) {
-      elSecciones.hidden = !verSec;
-      [...elSecciones.children].forEach((b) => {
-        b.classList.toggle("active", b.dataset.seccion === estado.seccion);
-      });
-    }
-    const verTemas = !estado.tipo || estado.tipo === "trozo";
-    if (elTitTemas) elTitTemas.hidden = !verTemas;
-    elTemas.hidden = !verTemas;
-    [...elTemas.children].forEach((b) => {
-      b.classList.toggle("active", b.dataset.nombre === estado.tema);
-    });
     [...elAnios.children].forEach((b) => {
       b.classList.toggle("active", Number(b.dataset.anio) === estado.anio);
     });
@@ -329,6 +288,7 @@
     const hayQ = !!(estado.q && estado.q.trim());
     const soloTrozos = res.length > 0 && res.every((r) => (clips[r.i].filtro || clips[r.i].tipo) === "trozo");
     let txt = res.length + etiquetaUnidad(res.length, soloTrozos);
+    if (estado.hilo) txt += " · " + nombreHilo(estado.hilo);
     if (estado.tipo && estado.tipo !== "trozo") txt += " · " + (NOMBRE_FILTRO[estado.tipo] || estado.tipo);
     if (estado.seccion) txt += " · " + estado.seccion;
     if (estado.tema) txt += " · " + estado.tema;
@@ -423,7 +383,7 @@
 
   function abrirRelacionado(j) {
     estado.q = "";
-    estado.tipo = "trozo";
+    estado.tipo = null;
     estado.seccion = null;
     estado.tema = null;
     estado.tag = null;
@@ -431,15 +391,9 @@
     estado.mes = null;
     elQ.value = "";
     const c = clips[j];
+    estado.hilo = c && c.hilo ? c.hilo : null;
     if (c && c.fecha) {
       estado.anio = Number(c.fecha.slice(0, 4));
-    }
-    if (c && c.filtro && c.filtro !== "trozo") {
-      estado.tipo = c.filtro;
-      if (c.filtro === "video") estado.seccion = c.seccion;
-    } else if (c) {
-      estado.tipo = "trozo";
-      estado.tema = c.tema;
     }
     estado.shown = 40;
     render();

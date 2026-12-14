@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-14 10:54 CET",
+  "generado": "2026-12-14 11:07 CET",
   "exportacion": "result_20261214.json",
   "grupo": "Biblioteca Francisco Llinares",
   "chat_id": "3949300360",
@@ -118,5 +118,88 @@
       "id": "Vídeos Iconoclastas",
       "nombre": "Vídeos Iconoclastas"
     }
-  ]
+  ],
+  "botones": [
+    {
+      "id": 2,
+      "nombre": "T.1"
+    },
+    {
+      "id": 3,
+      "nombre": "T2"
+    },
+    {
+      "id": 274,
+      "nombre": "🪙 Dinero y ahorro"
+    },
+    {
+      "id": 275,
+      "nombre": "🏠 Vivienda e hipotecas"
+    },
+    {
+      "id": 276,
+      "nombre": "🛡️ Autosuficiencia"
+    },
+    {
+      "id": 277,
+      "nombre": "🌿 Remedios naturales"
+    },
+    {
+      "id": 278,
+      "nombre": "🩺 Enfermedades"
+    },
+    {
+      "id": 279,
+      "nombre": "🧘 Ayuno, ejercicio y cuerpo"
+    },
+    {
+      "id": 280,
+      "nombre": "🧠 Emociones y espiritualidad"
+    },
+    {
+      "id": 281,
+      "nombre": "👶 Niños y bebés"
+    },
+    {
+      "id": 282,
+      "nombre": "🥗 Alimentación"
+    },
+    {
+      "id": 283,
+      "nombre": "🍳 Recetas"
+    },
+    {
+      "id": 284,
+      "nombre": "🌍 Política y sociedad"
+    },
+    {
+      "id": 286,
+      "nombre": "Diálogos iconoclastas"
+    },
+    {
+      "id": 287,
+      "nombre": "Coloquios completos (audio)"
+    },
+    {
+      "id": 288,
+      "nombre": "Blog 1000x100 salud (audios)"
+    },
+    {
+      "id": 290,
+      "nombre": "Libros"
+    },
+    {
+      "id": 1456,
+      "nombre": "ENTREVISTAS"
+    },
+    {
+      "id": 9415,
+      "nombre": "Vídeos recetas"
+    },
+    {
+      "id": 9461,
+      "nombre": "Vídeos Iconoclastas"
+    }
+  ],
+  "boton_todo": "Todo"
 }

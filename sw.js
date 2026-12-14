@@ -1,5 +1,5 @@
 /* Service worker del índice. CACHE_VERSION se actualiza al construir o actualizar el sitio. */
-const CACHE_VERSION = "28aa81a3e11b";
+const CACHE_VERSION = "b15c4f8bd2fe";
 const CACHE_SHELL = "bfl-shell-" + CACHE_VERSION;
 const CACHE_DATOS = "bfl-datos-" + CACHE_VERSION;
 

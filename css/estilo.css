@@ -157,3 +157,9 @@ label.sr, .sr-only {
 /* Contador de visitas (pie discreto) */
 .pie-visitas { text-align: center; padding: 18px 12px 22px; }
 .pie-visitas img { height: 20px; opacity: .75; vertical-align: middle; }
+
+/* Botones = hilos de Telegram (una sola fila de botones) */
+.hilos { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .25rem; }
+.hilo-btn { border-radius: 14px; padding: .55rem .7rem; font-weight: 600; background: var(--btn); }
+.hilo-btn { border: 1px solid var(--line); font-size: .86rem; cursor: pointer; color: var(--ink); }
+.hilo-btn.active { background: var(--accent2); color: #fff; border-color: var(--accent2); }
