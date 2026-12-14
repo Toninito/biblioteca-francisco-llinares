@@ -1,9 +1,9 @@
 {
-  "generado": "2026-11-27 22:00 CET",
-  "exportacion": "result_20261126.json",
-  "grupo": "Archivo Llinares",
+  "generado": "2026-12-14 10:54 CET",
+  "exportacion": "result_20261214.json",
+  "grupo": "Biblioteca Francisco Llinares",
   "chat_id": "3949300360",
-  "n_clips": 9179,
+  "n_clips": 16881,
   "modelo": "paraphrase-multilingual-MiniLM-L12-v2",
   "dim": 384,
   "k_vecinos": 8,
