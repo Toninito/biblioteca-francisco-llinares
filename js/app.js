@@ -309,6 +309,12 @@
   }
 
   function etiquetaTipo(c) {
+    // Etiqueta pequeña = nombre del hilo de Telegram, el mismo que su botón
+    // (fuente única: herramientas/botones_temas.py -> meta.botones).
+    if (c.hilo) {
+      const n = nombreHilo(c.hilo);
+      if (n) return n;
+    }
     const f = c.filtro || c.tipo;
     if (f === "trozo" && c.tema) return c.tema;
     if (f === "video" && c.seccion) return c.seccion;
